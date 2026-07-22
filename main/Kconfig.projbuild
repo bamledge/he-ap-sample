@@ -1,0 +1,64 @@
+menu "HE SoftAP configuration"
+
+    config HE_AP_SSID
+        string "Wi-Fi SSID"
+        default "ESP32-C5-HE-AP"
+        help
+            SSID advertised by the SoftAP. The maximum length is 32 bytes.
+
+    config HE_AP_PASSWORD
+        string "Wi-Fi password"
+        default "he-softap"
+        help
+            WPA2 password (8 to 63 characters). Leave empty for an open AP.
+
+    choice HE_AP_BAND
+        prompt "Wi-Fi band"
+        default HE_AP_BAND_5G
+        help
+            ESP32-C5 is dual-band but not simultaneous dual-band. Select the
+            single band used by the SoftAP.
+
+        config HE_AP_BAND_2G
+            bool "2.4 GHz"
+
+        config HE_AP_BAND_5G
+            bool "5 GHz"
+    endchoice
+
+    config HE_AP_CHANNEL_2G
+        int "2.4 GHz channel"
+        depends on HE_AP_BAND_2G
+        range 1 11
+        default 6
+        help
+            The default world-safe regulatory configuration permits channels
+            1 through 11.
+
+    choice HE_AP_CHANNEL_5G
+        prompt "5 GHz channel"
+        depends on HE_AP_BAND_5G
+        default HE_AP_CHANNEL_5G_36
+        help
+            SoftAP operation is limited to non-DFS channels. These choices
+            select a globally common non-DFS channel.
+
+        config HE_AP_CHANNEL_5G_36
+            bool "36"
+
+        config HE_AP_CHANNEL_5G_40
+            bool "40"
+
+        config HE_AP_CHANNEL_5G_44
+            bool "44"
+
+        config HE_AP_CHANNEL_5G_48
+            bool "48"
+    endchoice
+
+    config HE_AP_MAX_CONNECTIONS
+        int "Maximum station connections"
+        range 1 10
+        default 4
+
+endmenu
